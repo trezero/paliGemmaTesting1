@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  paligemma-object-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: paligemma-detector
+    container_name: paligemma_detector
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./media:/app/media
+      - ./output:/app/output
+    working_dir: /app
+    entrypoint: ["python3", "run_pipeline.py"]
